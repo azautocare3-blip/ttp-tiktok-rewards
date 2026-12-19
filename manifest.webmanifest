@@ -1,0 +1,9 @@
+{
+  "name": "TTP TikTok Rewards",
+  "short_name": "TTP Rewards",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#111111",
+  "description": "Ứng dụng theo dõi nhiệm vụ và xu thưởng TikTok."
+}
