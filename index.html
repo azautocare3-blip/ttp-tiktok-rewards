@@ -1,124 +1,47 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#111111">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="TTP Rewards">
-  <link rel="manifest" href="manifest.webmanifest">
-  <title>TTP TikTok Rewards</title>
-  <style>
-    :root{color-scheme:dark;--bg:#09090b;--panel:#17171c;--panel2:#202027;--muted:#a1a1aa;--red:#fe2c55;--cyan:#25f4ee;--gold:#ffd166}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#29101a 0,transparent 38%),var(--bg);color:#fff;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
-    main{max-width:520px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 16px}.brand{font-weight:850;letter-spacing:.4px;font-size:18px}.brand span{color:var(--red)}.tag{font-size:11px;color:#d4d4d8;border:1px solid #444;border-radius:99px;padding:6px 9px}
-    .hero{background:linear-gradient(135deg,#25252d,#17171c 65%,#30111b);border:1px solid #3b3038;border-radius:23px;padding:21px;box-shadow:0 14px 40px #0006}
-    .eyebrow{color:#c4c4cc;font-size:12px}.balance{font-size:38px;font-weight:850;color:var(--gold);margin:7px 0 3px;letter-spacing:-1px}.sub{font-size:12px;color:var(--muted)}
-    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.stat{background:#ffffff0b;border-radius:14px;padding:12px}.stat b{display:block;font-size:21px;margin-top:5px}.stat small{color:var(--muted)}
-    .actions{display:flex;gap:10px;margin:14px 0}.btn{border:0;border-radius:13px;padding:13px 15px;font-weight:750;cursor:pointer;text-decoration:none;text-align:center;flex:1;font-size:14px}.primary{background:var(--red);color:white}.secondary{background:#27272f;color:white;border:1px solid #3d3d46}
-    h2{font-size:17px;margin:24px 2px 11px}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:0 2px 12px}
-    .task{background:var(--panel);border:1px solid #2c2c34;border-radius:16px;padding:14px;margin:9px 0;display:flex;align-items:center;gap:12px}.task .info{flex:1;min-width:0}.task strong{display:block;font-size:14px}.task small{color:var(--muted);display:block;margin-top:4px;line-height:1.35}.coin{color:var(--gold);font-weight:800;font-size:13px;white-space:nowrap}.done{opacity:.55}.done strong{text-decoration:line-through}.check{width:23px;height:23px;accent-color:var(--red);flex-shrink:0}
-    .panel{background:var(--panel);border:1px solid #2c2c34;border-radius:16px;padding:15px;margin-top:12px}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.muted{color:var(--muted);font-size:12px}.history{max-height:180px;overflow:auto}.entry{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #303038;font-size:13px}.entry:last-child{border:0}
-    .formrow{display:flex;gap:8px;margin-top:10px}.formrow input{min-width:0;width:100%;background:#0f0f13;border:1px solid #3b3b45;border-radius:11px;color:#fff;padding:12px;font-size:14px}.formrow button{flex-shrink:0}
-    .notice{background:#221c12;border:1px solid #66502a;color:#f7dfac;padding:12px;border-radius:13px;font-size:12px;line-height:1.5;margin-top:18px}.footer{text-align:center;color:#71717a;font-size:11px;padding:22px 5px}
-    button:disabled{opacity:.4;cursor:not-allowed}
-  </style>
-</head>
-<body>
-<main>
-  <header class="top"><div class="brand">TTP <span>TIKTOK</span> REWARDS</div><div class="tag">1 TÀI KHOẢN</div></header>
-  <section class="hero">
-    <div class="eyebrow">TỔNG XU BẠN ĐÃ GHI NHẬN</div>
-    <div class="balance" id="balance">0 xu</div>
-    <div class="sub">Sổ theo dõi cá nhân · Dữ liệu lưu trên thiết bị này</div>
-    <div class="stats">
-      <div class="stat"><small>Xu ghi nhận hôm nay</small><b id="todayCoins">0</b></div>
-      <div class="stat"><small>Nhiệm vụ đã xác nhận</small><b id="doneCount">0</b></div>
-    </div>
-  </section>
-  <div class="actions">
-    <a class="btn primary" href="https://www.tiktok.com/" target="_blank" rel="noopener">MỞ TIKTOK</a>
-    <button class="btn secondary" id="resetDay">Làm mới danh sách</button>
-  </div>
-
-  <h2>Nhiệm vụ của bạn</h2>
-  <p class="hint">Danh sách mẫu để bạn tự ghi nhận. Chỉ đánh dấu hoàn thành sau khi đã thực hiện và nhận thưởng thật trong TikTok.</p>
-  <div id="tasks"></div>
-
-  <h2>Ghi nhận xu thủ công</h2>
-  <p class="hint">Nhập số xu thực tế TikTok hiển thị sau khi bạn nhận thưởng. Ứng dụng không truy cập hoặc tự thao tác trong tài khoản TikTok.</p>
-  <section class="panel">
-    <div class="formrow">
-      <input id="coinInput" type="number" min="1" step="1" inputmode="numeric" placeholder="Ví dụ: 100">
-      <button class="btn primary" id="addCoins">Cộng xu</button>
-    </div>
-  </section>
-
-  <h2>Lịch sử ghi nhận</h2>
-  <section class="panel">
-    <div class="row"><strong>Giao dịch gần đây</strong><button class="btn secondary" id="export" style="flex:0;padding:8px 10px">Xuất CSV</button></div>
-    <div class="history" id="history" style="margin-top:8px"><div class="muted">Chưa có dữ liệu.</div></div>
-  </section>
-
-  <div class="notice"><b>Lưu ý:</b> Đây là ứng dụng theo dõi độc lập, không phải ứng dụng chính thức của TikTok. Nhiệm vụ, số xu và khả năng nhận thưởng phụ thuộc vào chương trình TikTok áp dụng cho tài khoản/khu vực của bạn. Không nhập mật khẩu hoặc mã OTP TikTok vào ứng dụng này.</div>
-  <div class="footer">TTP TikTok Rewards · Bản thử nghiệm iPhone</div>
-</main>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="TTP Rewards">
+<link rel="manifest" href="manifest.webmanifest"><title>TTP TikTok Rewards 2.0</title>
+<style>
+:root{color-scheme:dark;--bg:#09090b;--panel:#17171c;--panel2:#222229;--muted:#a1a1aa;--red:#fe2c55;--gold:#ffd166;--green:#4ade80}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#29101a 0,transparent 38%),var(--bg);color:#fff;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom)}
+main{max-width:540px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 16px}.brand{font-weight:850;letter-spacing:.3px;font-size:18px}.brand span{color:var(--red)}.tag{font-size:11px;color:#ddd;border:1px solid #444;border-radius:99px;padding:6px 9px}
+.hero{background:linear-gradient(135deg,#25252d,#17171c 65%,#30111b);border:1px solid #3b3038;border-radius:23px;padding:20px;box-shadow:0 14px 40px #0006}.eyebrow{color:#c4c4cc;font-size:12px}.balance{font-size:35px;font-weight:850;color:var(--gold);margin:7px 0 3px}.sub,.hint{font-size:12px;color:var(--muted);line-height:1.5}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.stat{background:#ffffff0b;border-radius:14px;padding:12px}.stat b{display:block;font-size:21px;margin-top:5px}.stat small{color:var(--muted)}
+.actions{display:flex;gap:10px;margin:14px 0}.btn{border:0;border-radius:13px;padding:12px 14px;font-weight:750;cursor:pointer;text-decoration:none;text-align:center;font-size:14px}.primary{background:var(--red);color:white}.secondary{background:#27272f;color:white;border:1px solid #3d3d46}.actions .btn{flex:1}
+h2{font-size:17px;margin:23px 2px 9px}.task{background:var(--panel);border:1px solid #2c2c34;border-radius:16px;padding:14px;margin:9px 0}.taskhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.task strong{font-size:14px}.reward{color:var(--gold);font-weight:800;white-space:nowrap;font-size:13px}.progress{height:8px;background:#34343d;border-radius:99px;overflow:hidden;margin:12px 0 7px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--red),#ff8a65);border-radius:99px;transition:width .2s}.taskfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}.count{font-size:12px;color:#d4d4d8}.taskbuttons{display:flex;gap:8px;margin-top:12px}.taskbuttons .btn{flex:1;padding:10px 8px;font-size:12px}
+.panel{background:var(--panel);border:1px solid #2c2c34;border-radius:16px;padding:14px;margin-top:11px}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.muted{color:var(--muted);font-size:12px}.formrow{display:flex;gap:8px;margin-top:10px}.formrow input{min-width:0;width:100%;background:#0f0f13;border:1px solid #3b3b45;border-radius:11px;color:#fff;padding:12px;font-size:14px}.history{max-height:190px;overflow:auto}.entry{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #303038;font-size:12px}.entry:last-child{border:0}.notice{background:#221c12;border:1px solid #66502a;color:#f7dfac;padding:12px;border-radius:13px;font-size:12px;line-height:1.5;margin-top:18px}.footer{text-align:center;color:#71717a;font-size:11px;padding:22px 5px}button:disabled{opacity:.4}
+</style></head>
+<body><main>
+<header class="top"><div class="brand">TTP <span>TIKTOK</span> REWARDS</div><div class="tag">1 TÀI KHOẢN · 2.0</div></header>
+<section class="hero"><div class="eyebrow">TỔNG ĐIỂM ĐÃ GHI NHẬN</div><div class="balance" id="balance">0 P</div><div class="sub">Sổ theo dõi cá nhân · Không kết nối nội bộ TikTok</div>
+<div class="stats"><div class="stat"><small>Điểm ghi nhận hôm nay</small><b id="todayPoints">0</b></div><div class="stat"><small>Nhiệm vụ hôm nay</small><b id="dailyStatus">0/4 tìm kiếm</b></div></div></section>
+<div class="actions"><a class="btn primary" href="https://www.tiktok.com/" target="_blank" rel="noopener">MỞ TIKTOK</a><button class="btn secondary" id="refresh">LÀM MỚI NGÀY</button></div>
+<h2>Nhiệm vụ theo ảnh TikTok</h2><p class="hint">Mở TikTok và tự thực hiện nhiệm vụ thật. Sau mỗi lượt được TikTok ghi nhận, quay lại đây để cập nhật tiến độ. Các nút bên dưới chỉ ghi sổ theo dõi, không tự xem quảng cáo/tạo tìm kiếm hoặc nhận thưởng thay bạn.</p>
+<section class="task"><div class="taskhead"><strong>Xem quảng cáo hằng ngày</strong><span class="reward">300 P / lượt*</span></div><div class="progress"><div class="bar" id="adBar"></div></div><div class="taskfoot"><span class="count" id="adCount">0/35 lượt đã xác nhận</span><span class="muted">Mục tiêu 35</span></div><div class="taskbuttons"><a class="btn secondary" href="https://www.tiktok.com/" target="_blank" rel="noopener">Mở TikTok</a><button class="btn primary" id="adDone">Xác nhận 1 lượt đã xem</button></div></section>
+<section class="task"><div class="taskhead"><strong>Tìm kiếm 100 lần</strong><span class="reward">Tối đa 7.500 P*</span></div><div class="progress"><div class="bar" id="search100Bar"></div></div><div class="taskfoot"><span class="count" id="search100Count">0/100 lượt đã xác nhận</span><span class="muted">Mục tiêu 100</span></div><div class="taskbuttons"><a class="btn secondary" href="https://www.tiktok.com/search" target="_blank" rel="noopener">Mở tìm kiếm</a><button class="btn primary" id="search100Done">Xác nhận 1 tìm kiếm</button></div></section>
+<section class="task"><div class="taskhead"><strong>Tìm kiếm 4 lần mỗi ngày</strong><span class="reward">160 P*</span></div><div class="progress"><div class="bar" id="dailySearchBar"></div></div><div class="taskfoot"><span class="count" id="dailySearchCount">0/4 lượt hôm nay</span><span class="muted">Mục tiêu 4/ngày</span></div><div class="taskbuttons"><a class="btn secondary" href="https://www.tiktok.com/search" target="_blank" rel="noopener">Mở tìm kiếm</a><button class="btn primary" id="dailySearchDone">Xác nhận 1 tìm kiếm</button></div></section>
+<h2>Ghi nhận điểm thực tế</h2><p class="hint">Chỉ nhập số điểm TikTok thực sự cộng vào tài khoản. Không tự cộng điểm ước tính từ số lượt.</p><section class="panel"><div class="formrow"><input id="pointsInput" type="number" min="1" step="1" inputmode="numeric" placeholder="Số điểm P vừa nhận"><button class="btn primary" id="addPoints">Cộng điểm</button></div></section>
+<h2>Lịch sử</h2><section class="panel"><div class="row"><strong>Giao dịch gần đây</strong><button class="btn secondary" id="export" style="padding:8px 10px">Xuất CSV</button></div><div class="history" id="history" style="margin-top:8px"></div></section>
+<div class="notice"><b>Lưu ý:</b> TikTok có thể thay đổi điều kiện, tiến độ và mức thưởng theo tài khoản/khu vực. Dấu * là thông tin hiển thị trong ảnh bạn cung cấp, không phải cam kết điểm sẽ được cộng. Ứng dụng không điều khiển TikTok, không tự phát quảng cáo, không tạo truy vấn giả và không tự nhận thưởng. Không nhập mật khẩu hoặc OTP TikTok vào đây.</div>
+<div class="footer">TTP TikTok Rewards 2.0 · PWA iPhone</div></main>
 <script>
-const DEFAULT_TASKS = [
-  {id:"daily", title:"Điểm danh / nhiệm vụ hằng ngày", desc:"Kiểm tra trong mục phần thưởng của TikTok nếu tài khoản có hiển thị.", coins:0},
-  {id:"watch", title:"Nhiệm vụ xem nội dung", desc:"Chỉ thực hiện nếu TikTok chính thức hiển thị nhiệm vụ này.", coins:0},
-  {id:"event", title:"Nhiệm vụ sự kiện", desc:"Kiểm tra ưu đãi hoặc sự kiện thưởng đang áp dụng.", coins:0}
-];
-const today = () => new Date().toLocaleDateString("sv-SE");
-const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
-let state = load("ttpRewardsState", {balance:0, ledger:[], completed:{}, taskDate:today()});
-function save(){ localStorage.setItem("ttpRewardsState", JSON.stringify(state)); render(); }
-function render(){
-  document.getElementById("balance").textContent = state.balance.toLocaleString("vi-VN")+" xu";
-  const todayTotal = state.ledger.filter(x=>x.date===today()).reduce((s,x)=>s+x.amount,0);
-  document.getElementById("todayCoins").textContent = todayTotal.toLocaleString("vi-VN");
-  document.getElementById("doneCount").textContent = Object.values(state.completed).filter(Boolean).length;
-  const tasks = document.getElementById("tasks"); tasks.innerHTML="";
-  DEFAULT_TASKS.forEach(t=>{
-    const done=!!state.completed[t.id], el=document.createElement("div");
-    el.className="task"+(done?" done":"");
-    const cb=document.createElement("input"); cb.type="checkbox"; cb.className="check"; cb.checked=done; cb.setAttribute("aria-label","Xác nhận "+t.title);
-    cb.addEventListener("change",()=>{state.completed[t.id]=cb.checked;save();});
-    const info=document.createElement("div"); info.className="info";
-    const title=document.createElement("strong"); title.textContent=t.title;
-    const desc=document.createElement("small"); desc.textContent=t.desc;
-    info.append(title,desc);
-    const coin=document.createElement("div"); coin.className="coin"; coin.textContent="Theo dõi";
-    el.append(cb,info,coin); tasks.append(el);
-  });
-  const history=document.getElementById("history"); history.innerHTML="";
-  if(!state.ledger.length){history.innerHTML='<div class="muted">Chưa có dữ liệu.</div>';return;}
-  [...state.ledger].reverse().slice(0,30).forEach(x=>{
-    const row=document.createElement("div");row.className="entry";
-    const left=document.createElement("span");left.textContent=x.label+" · "+x.date;
-    const right=document.createElement("b");right.style.color="#ffd166";right.textContent="+"+x.amount.toLocaleString("vi-VN")+" xu";
-    row.append(left,right);history.append(row);
-  });
-}
-document.getElementById("addCoins").addEventListener("click",()=>{
-  const input=document.getElementById("coinInput"), amount=Math.floor(Number(input.value));
-  if(!Number.isFinite(amount)||amount<=0){alert("Vui lòng nhập số xu hợp lệ.");return;}
-  state.balance+=amount;state.ledger.push({amount,date:today(),label:"Nhận thưởng TikTok (xác nhận thủ công)"});
-  input.value="";save();
-});
-document.getElementById("resetDay").addEventListener("click",()=>{
-  if(!confirm("Làm mới trạng thái nhiệm vụ? Lịch sử và tổng xu sẽ được giữ nguyên."))return;
-  state.completed={};state.taskDate=today();save();
-});
-document.getElementById("export").addEventListener("click",()=>{
-  const rows=[["Ngày","Nội dung","Số xu"],...state.ledger.map(x=>[x.date,x.label,x.amount])];
-  const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\n");
-  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
-  const a=document.createElement("a");a.href=url;a.download="lich-su-xu-tiktok.csv";a.click();URL.revokeObjectURL(url);
-});
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
-render();
-</script>
-</body>
-</html>
+const today=()=>new Date().toLocaleDateString("sv-SE");
+function load(){try{return JSON.parse(localStorage.getItem("ttpRewardsV2"))||null}catch{return null}}
+let s=load()||{balance:0,ledger:[],day:today(),ads:0,search100:0,dailySearch:0};
+function rollover(){if(s.day!==today()){s.day=today();s.ads=0;s.dailySearch=0;}}
+function save(){localStorage.setItem("ttpRewardsV2",JSON.stringify(s));render();}
+function addCount(key,max,label){rollover();if(s[key]>=max){alert("Đã đạt giới hạn theo dõi cho nhiệm vụ này.");return;}s[key]++;s.ledger.push({date:today(),label,amount:0});save();}
+function bar(id,n,max){document.getElementById(id).style.width=Math.min(100,n/max*100)+"%";}
+function render(){rollover();document.getElementById("balance").textContent=s.balance.toLocaleString("vi-VN")+" P";document.getElementById("todayPoints").textContent=s.ledger.filter(x=>x.date===today()).reduce((a,x)=>a+x.amount,0).toLocaleString("vi-VN");document.getElementById("dailyStatus").textContent=s.dailySearch+"/4 tìm kiếm";document.getElementById("adCount").textContent=s.ads+"/35 lượt đã xác nhận";document.getElementById("search100Count").textContent=s.search100+"/100 lượt đã xác nhận";document.getElementById("dailySearchCount").textContent=s.dailySearch+"/4 lượt hôm nay";bar("adBar",s.ads,35);bar("search100Bar",s.search100,100);bar("dailySearchBar",s.dailySearch,4);
+let h=document.getElementById("history");h.innerHTML="";if(!s.ledger.length){h.innerHTML='<div class="muted">Chưa có dữ liệu.</div>';return;}[...s.ledger].reverse().slice(0,40).forEach(x=>{let r=document.createElement("div");r.className="entry";let l=document.createElement("span");l.textContent=x.date+" · "+x.label;let v=document.createElement("b");v.style.color=x.amount?"#ffd166":"#a1a1aa";v.textContent=x.amount?"+"+x.amount.toLocaleString("vi-VN")+" P":"Đã ghi lượt";r.append(l,v);h.append(r);});}
+document.getElementById("adDone").onclick=()=>addCount("ads",35,"Xác nhận lượt quảng cáo đã hoàn tất");
+document.getElementById("search100Done").onclick=()=>addCount("search100",100,"Xác nhận tìm kiếm đã hoàn tất");
+document.getElementById("dailySearchDone").onclick=()=>{addCount("dailySearch",4,"Xác nhận tìm kiếm hằng ngày");};
+document.getElementById("addPoints").onclick=()=>{let i=document.getElementById("pointsInput"),n=Math.floor(Number(i.value));if(!Number.isFinite(n)||n<=0){alert("Nhập số điểm hợp lệ.");return;}s.balance+=n;s.ledger.push({date:today(),label:"Điểm thưởng đã xác nhận trong TikTok",amount:n});i.value="";save();};
+document.getElementById("refresh").onclick=()=>{if(!confirm("Làm mới tiến độ nhiệm vụ hằng ngày? Lịch sử và tổng điểm được giữ nguyên."))return;s.day=today();s.ads=0;s.dailySearch=0;save();};
+document.getElementById("export").onclick=()=>{let rows=[["Ngày","Nội dung","Điểm P"],...s.ledger.map(x=>[x.date,x.label,x.amount])];let csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\n");let u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));let a=document.createElement("a");a.href=u;a.download="ttp-lich-su-diem-tiktok.csv";a.click();URL.revokeObjectURL(u);};
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});render();
+</script></body></html>
